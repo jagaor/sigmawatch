@@ -1,0 +1,25 @@
+title: Modificación de /etc/profile.d/ Detectada
+id: b2a9f3c1-8e4d-4f6a-9c7b-1d3e5f7a2c8d
+status: experimental
+description: Detecta la escritura o modificación de ficheros en /etc/profile.d/, /etc/environment o /etc/bash.bashrc, lo que puede indicar un intento de persistencia a nivel de sistema.
+references:
+  - https://attack.mitre.org/techniques/T1546/004/
+author: Javier Garrido Ortiz
+date: 2025-04-14
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|startswith:
+      - '/etc/profile.d/'
+      - '/etc/environment'
+      - '/etc/bash.bashrc'
+  condition: selection
+falsepositives:
+  - Gestores de paquetes legítimos (apt, yum, etc.)
+  - Administradores del sistema realizando cambios autorizados
+level: high
+tags:
+  - attack.t1546.004
+  - attack.persistence

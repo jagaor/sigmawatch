@@ -1,0 +1,22 @@
+title: Cron Job Creado por Usuario No Root
+id: 5e3c2b1a-8f4d-4e7c-9b0a-1d2e3f4a5b6c
+status: test
+description: Detecta cuando un usuario no root crea o modifica un cron job, lo que puede indicar un intento de persistencia.
+author: Javier Garrido Ortiz
+date: 2026/06/26
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  keywords:
+    - 'crontab -e'
+    - '/var/spool/cron/'
+    - 'CRON'
+  condition: keywords
+falsepositives:
+  - Administradores de sistemas gestionando tareas programadas legítimamente.
+  - Scripts de automatización que modifican crontab.
+level: high

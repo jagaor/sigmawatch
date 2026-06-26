@@ -1,0 +1,26 @@
+title: Entrada XDG Autostart Creada
+id: e3a5b8c0-1234-5678-9abc-def012345678
+status: experimental
+description: Detecta la creación o modificación de entradas XDG autostart que permiten ejecutar aplicaciones al inicio de sesión del usuario.
+author: Javier Garrido Ortiz
+date: 2026/06/26
+logsource:
+  category: file_event
+  product: linux
+detection:
+  keywords:
+    - '/.config/autostart/'
+    - '/etc/xdg/autostart/'
+    - '.desktop'
+  condition: keywords
+falsepositives:
+  - Instalación legítima de aplicaciones de escritorio
+  - Actualizaciones de paquetes que modifican entradas autostart
+level: medium
+tags:
+  - attack.t1543
+  - attack.privilege_escalation
+  - attack.persistence
+references:
+  - https://specifications.freedesktop.org/autostart-spec/autostart-spec-latest.html
+  - https://attack.mitre.org/techniques/T1543/

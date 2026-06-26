@@ -1,0 +1,22 @@
+title: Unidad Systemd de Usuario Habilitada
+id: 9a4b3c2d-1e5f-4a7b-8c9d-0e1f2a3b4c5d
+status: experimental
+description: Detecta la habilitación de una unidad systemd por parte de un usuario, lo que puede indicar persistencia.
+author: Javier Garrido Ortiz
+date: 2025-01-01
+tags:
+  - attack.persistence
+  - attack.t1543.002
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  keywords:
+    - 'systemctl enable'
+    - 'systemctl --user enable'
+    - '/etc/systemd/system/'
+    - '/home/.config/systemd/user/'
+  condition: keywords
+falsepositives:
+  - Instalación legítima de software
+level: medium

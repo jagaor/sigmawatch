@@ -1,0 +1,26 @@
+title: Tarea at Programada por Usuario
+id: 4f7e3c9a-1d2b-4e5f-8a7c-6d9b0c1a2e3f
+status: experimental
+description: Detecta la creación de una tarea at por un usuario no privilegiado, indicando posible persistencia.
+references:
+  - https://attack.mitre.org/techniques/T1053/002/
+author: Javier Garrido Ortiz
+date: 2025/04/01
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    - CommandLine|contains|all:
+        - 'at '
+        - '/var/spool/at/'
+    - CommandLine|contains|all:
+        - 'at '
+        - '/var/spool/cron/atjobs/'
+  condition: selection
+falsepositives:
+  - Administradores legítimos programando tareas at.
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.002
